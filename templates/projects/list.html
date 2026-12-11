@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Projects | {{ profile.full_name|default:"Atif Murtaza" }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1 class="fw-semibold">Projects</h1>
+    <p class="lead text-muted-ink mb-0">Software I have built, with source code and live links where available.</p>
+  </div>
+</section>
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4">{% include "projects/_card.html" %}</div>
+      {% empty %}
+      <p class="text-muted-ink">No projects yet. Add one in the admin dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

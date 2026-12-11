@@ -1,0 +1,25 @@
+{% url 'core:home' as home_url %}
+{% url 'core:about' as about_url %}
+{% url 'projects:list' as projects_url %}
+{% url 'resume:page' as resume_url %}
+{% url 'contact:contact' as contact_url %}
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="{{ home_url }}">{{ profile.full_name|default:"Atif Murtaza" }}</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link {% if request.path == home_url %}active{% endif %}" href="{{ home_url }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == about_url %}active{% endif %}" href="{{ about_url }}">About</a></li>
+          <li class="nav-item"><a class="nav-link {% if projects_url in request.path %}active{% endif %}" href="{{ projects_url }}">Projects</a></li>
+          <li class="nav-item"><a class="nav-link {% if resume_url in request.path %}active{% endif %}" href="{{ resume_url }}">Resume</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == contact_url %}active{% endif %}" href="{{ contact_url }}">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

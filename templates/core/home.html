@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-semibold">Hi, I'm {{ profile.full_name|default:"Atif Murtaza" }}.</h1>
+        <p class="hero-role">{{ profile.headline|default:"Python/Django Backend Developer" }}</p>
+        <p class="lead text-muted-ink">{{ profile.intro|default:"BS Software Engineering student building reliable web backends with Python and Django." }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary" href="{% url 'projects:list' %}">View My Projects</a>
+          {% if active_resume %}
+          <a class="btn btn-outline-primary" href="{% url 'resume:download' %}"><i class="fa-solid fa-download me-2" aria-hidden="true"></i>Download Resume</a>
+          {% endif %}
+        </div>
+        <ul class="list-inline social-list mt-4 mb-0">
+          {% for link in social_links %}
+          <li class="list-inline-item me-3">
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><i class="{{ link.icon }} me-1" aria-hidden="true"></i>{{ link.get_platform_display }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-5 text-center">
+        {% if profile.photo %}
+        <img class="profile-photo" src="{{ profile.photo.url }}" alt="Portrait of {{ profile.full_name }}">
+        {% else %}
+        <div class="profile-photo profile-placeholder" role="img" aria-label="Profile photo placeholder">
+          <i class="fa-regular fa-user" aria-hidden="true"></i>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h2 class="h3 mb-0">Featured projects</h2>
+      <a href="{% url 'projects:list' %}">All projects</a>
+    </div>
+    <div class="row g-4">
+      {% for project in featured_projects %}
+      <div class="col-md-6 col-lg-4">{% include "projects/_card.html" %}</div>
+      {% empty %}
+      <p class="text-muted-ink">No featured projects yet. Mark a project as featured in the admin dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <h2 class="h3 mb-4">Technical skills</h2>
+    {% regroup skills by get_category_display as skill_groups %}
+    <div class="row g-4">
+      {% for group in skill_groups %}
+      <div class="col-sm-6 col-lg-3">
+        <h3 class="h6 skill-group-title">{{ group.grouper }}</h3>
+        <ul class="list-unstyled mb-0">
+          {% for skill in group.list %}<li class="skill-item">{{ skill.name }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% empty %}
+      <p class="text-muted-ink">Skills will appear here once added in the admin dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <h2 class="h3">Get in touch</h2>
+        <p class="text-muted-ink">I'm open to internships and junior backend roles. Send me a message and I'll reply as soon as I can.</p>
+        <a class="btn btn-primary" href="{% url 'contact:contact' %}">Send a message</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

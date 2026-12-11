@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} | Projects{% endblock %}
+{% block description %}{{ project.short_description }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-2 small">
+      <a href="{% url 'projects:list' %}">Projects</a> <span class="text-muted-ink">/ {{ project.title }}</span>
+    </nav>
+    <h1 class="fw-semibold">{{ project.title }}</h1>
+    <p class="lead text-muted-ink mb-0">{{ project.short_description }}</p>
+  </div>
+</section>
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        {% if project.screenshot %}
+        <img class="img-fluid detail-shot mb-4" src="{{ project.screenshot.url }}" alt="Screenshot of {{ project.title }}">
+        {% else %}
+        <div class="detail-shot thumb-placeholder mb-4" role="img" aria-label="No screenshot available"><i class="fa-regular fa-image" aria-hidden="true"></i></div>
+        {% endif %}
+        <div class="prose">{{ project.description|linebreaks }}</div>
+      </div>
+      <aside class="col-lg-4">
+        <h2 class="h6 skill-group-title">Technologies</h2>
+        <ul class="tech-list list-unstyled">
+          {% for tech in project.tech_list %}<li>{{ tech }}</li>{% endfor %}
+        </ul>
+        <div class="d-grid gap-2 mt-4">
+          {% if project.github_url %}<a class="btn btn-primary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github me-2" aria-hidden="true"></i>View source on GitHub</a>{% endif %}
+          {% if project.live_url %}<a class="btn btn-outline-primary" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square me-2" aria-hidden="true"></i>Open live site</a>{% endif %}
+          <a class="btn btn-outline-secondary" href="{% url 'projects:list' %}">Back to projects</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

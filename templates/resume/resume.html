@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Resume | {{ profile.full_name|default:"Atif Murtaza" }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="fw-semibold mb-1">Resume</h1>
+      <p class="lead text-muted-ink mb-0">A summary of my education, skills and experience.</p>
+    </div>
+    {% if active_resume %}
+    <a class="btn btn-primary" href="{% url 'resume:download' %}"><i class="fa-solid fa-download me-2" aria-hidden="true"></i>Download Resume PDF</a>
+    {% else %}
+    <span class="text-muted-ink small">The PDF will be available soon.</span>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container">
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <h2 class="h3 mb-1">{{ profile.full_name|default:"Atif Murtaza" }}</h2>
+        <p class="mb-1">{{ profile.headline }}</p>
+        <p class="small text-muted-ink mb-0">
+          {% if profile.email %}{{ profile.email }}{% endif %}{% if profile.email and profile.location %} | {% endif %}{{ profile.location }}
+        </p>
+      </header>
+
+      <h3 class="resume-heading">Education</h3>
+      {% for item in educations %}
+      <div class="resume-row">
+        <div class="d-flex justify-content-between flex-wrap"><strong>{{ item.degree }}</strong><span class="text-muted-ink">{{ item.period }}</span></div>
+        <div>{{ item.institution }}</div>
+        {% if item.description %}<p class="small mb-0">{{ item.description }}</p>{% endif %}
+      </div>
+      {% empty %}<p class="text-muted-ink small">No education added yet.</p>{% endfor %}
+
+      <h3 class="resume-heading">Technical skills</h3>
+      {% regroup skills by get_category_display as skill_groups %}
+      {% for group in skill_groups %}
+      <p class="mb-1"><strong>{{ group.grouper }}:</strong> {% for skill in group.list %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+      {% empty %}<p class="text-muted-ink small">No skills added yet.</p>{% endfor %}
+
+      <h3 class="resume-heading">Work experience</h3>
+      {% for item in experiences %}
+      <div class="resume-row">
+        <div class="d-flex justify-content-between flex-wrap"><strong>{{ item.role }}, {{ item.company }}</strong><span class="text-muted-ink">{{ item.period }}</span></div>
+        {% if item.description %}<p class="small mb-0">{{ item.description }}</p>{% endif %}
+      </div>
+      {% empty %}<p class="text-muted-ink small">No experience added yet.</p>{% endfor %}
+
+      <h3 class="resume-heading">Projects</h3>
+      {% for project in projects %}
+      <div class="resume-row">
+        <div><a href="{{ project.get_absolute_url }}"><strong>{{ project.title }}</strong></a> <span class="text-muted-ink small">({{ project.technologies }})</span></div>
+        <p class="small mb-0">{{ project.short_description }}</p>
+      </div>
+      {% empty %}<p class="text-muted-ink small">No projects added yet.</p>{% endfor %}
+    </article>
+  </div>
+</section>
+{% endblock %}
